@@ -15,7 +15,7 @@ const pool = new Pool({
        ssl: {
          rejectUnauthorized: false
        }    
-})
+});
 
 // const pool = new Pool({
 //     user: 'postgres',
@@ -89,9 +89,10 @@ app.get('/formularios', async (request, reply) => {
     return result.rows;
 });
 
-app.listen({ port: 3000 }, (err) => {
-    if (err) {
-        process.exit(1);
-    }
-    console.log('Servidor rodando em http://localhost:3000');
+app.listen({
+  port: process.env.PORT || 3000,
+  host: '0.0.0.0'
+}, (err) => {
+  if (err) process.exit(1);
+  console.log('Servidor rodando em http://localhost:' + (process.env.PORT || 3000));
 });
